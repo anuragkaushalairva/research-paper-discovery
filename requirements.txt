@@ -1,0 +1,34 @@
+# ── Core pipeline (used by the working example) ───────────────────────────
+# NOTE: pinned to the stable 0.3-generation LangChain + RAGAS 0.2.
+# LangChain v1 + RAGAS 0.4 (the current "latest") relocated BM25/Ensemble
+# retrievers and RAGAS 0.4 fails to import against langchain-community 0.4
+# (missing langchain_community.chat_models.vertexai). The pins below are a
+# known-good, mutually compatible set. Bump deliberately, not blindly.
+arxiv>=2.1.0
+pypdf>=4.2.0
+
+langchain-core>=0.3.70,<0.4
+langchain>=0.3.7,<0.4
+langchain-community>=0.3.5,<0.4
+langchain-openai>=0.2.5,<0.3
+langchain-chroma>=0.2.4,<0.3   # 0.2.4+ supports chromadb 1.x (prebuilt wheels)
+langchain-text-splitters>=0.3.2,<0.4
+
+# chromadb >=1.0.9 ships PREBUILT wheels (Rust core, no chroma-hnswlib).
+# Do NOT drop below 1.0 — 0.5.x needs a C++ compiler to build chroma-hnswlib.
+chromadb>=1.0.9
+rank-bm25>=0.2.2            # backing store for BM25Retriever
+tiktoken>=0.7.0            # token-based chunking (512 tokens)
+
+# Providers — Ollama (local/free) is the default; openai optional.
+langchain-ollama>=0.2,<0.3
+openai>=1.40.0            # only needed if PROVIDER=openai
+ragas>=0.2.6,<0.3
+datasets>=2.19.0          # pulled in by ragas dataset schema
+python-dotenv>=1.0.1
+
+# ── Optional ──────────────────────────────────────────────────────────────
+# Listed in the project brief but NOT used by the core LangChain example.
+# Uncomment only if you intend to build a parallel LlamaIndex pipeline.
+# Heads-up: it shares deep deps with langchain and can slow resolution.
+# llama-index>=0.11.0
